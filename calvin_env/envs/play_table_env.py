@@ -41,6 +41,7 @@ class PlayTableSimEnv(gym.Env):
         use_egl,
         control_freq=30,
     ):
+        del cameras["tactile"]
         self.p = p
         # for calculation of FPS
         self.t = time.time()

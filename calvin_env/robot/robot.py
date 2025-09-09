@@ -308,8 +308,10 @@ class Robot:
         #     return
         #
 
-        if not len(action) == 3:
-            action = self.relative_to_absolute(action)
+        # if not len(action) == 3:
+        #     action = self.relative_to_absolute(action)
+
+        action = (action[:3], action[3:6], int(action[6]))
         target_ee_pos, target_ee_orn, self.gripper_action = action
 
         assert len(target_ee_pos) == 3
